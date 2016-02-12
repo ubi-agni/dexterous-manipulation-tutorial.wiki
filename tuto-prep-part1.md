@@ -51,23 +51,28 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant1.png]]
     * You should see the Shadow hand displayed
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant2.png]]
+
 4. Generate the self-collision matrix
     * Set a medium-low density and click **Regenerate Default Collision Matrix**
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant3.png]]
     * The automatic checking is usually not sufficient, one should re-verify each link pair, especially activating the **Show Non-disabled Link Pairs** to add more pairs and simplify collision checking.
     Be aware that some links appear adjacent but are not, due to intersecting revolute joints (thumb base/hub and finger knuckles). Hence, one usually also disable the collision between these pairs. 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant4.png]]
+
 5. Virtual Joints
     * Create one virtual joint for the base
  [[media/images/tuto-prep/sr_moveit_hand_config_assistant5.png]]
+
 6. Planning groups 
-    * Create a planning group with **Add Group** for the whole hand (including all the fingers) using the **Add Joint** method  but with **Kinematic Solver** set to **None**
-    [[media/images/tuto-prep/sr_moveit_hand_config_assistant6.png]]
-    * Create one group per finger using the **Add Kin.Chain** method (palm to xxtip link) and set **Kinematic Solver** set to standard solver **kdl_kinematics_plugin/KDLKinematicsPlugin** 
+    * Using **Add Group**, create a planning group for each finger using the **Add Kin.Chain** method (palm to xxtip link) and set **Kinematic Solver** to standard solver **kdl_kinematics_plugin/KDLKinematicsPlugin** 
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant7b.png]]
+    * Create a planning group for the whole hand using the **Add SubGroup** method (adding the fingers) and using the **Add Joint** method (to add the wrist joints). Leave **Kinematic Solver** set to **None**.
+    [[media/images/tuto-prep/sr_moveit_hand_config_assistant6.png]]
+
 7. Robot Poses
     * Add default poses if you like
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant8.png]]
+
 8. End-effectors
     * End-effectors are usually needed when a hand/gripper is at the end of an arm, becoming its end-effector even if the hand/gripper it-self has several other kinematics chains. 
     * In a multi-fingered hand, having end-effectors is interesting to activate several end-effectors at the same time for interactive control.
@@ -75,7 +80,6 @@ roslaunch moveit_setup_assistant setup_assistant.launch
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant9a.png]]
     * Do the same for the other fingers. You might also create one for the palm.
     [[media/images/tuto-prep/sr_moveit_hand_config_assistant9b.png]]
-8. End-effectors
     
 9. Generate the MoveIt! configuration files
    * No passive joints are needed
