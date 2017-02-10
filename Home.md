@@ -17,7 +17,7 @@ Please have a look into the introductory [slides](https://ni.www.techfak.uni-bie
 mkdir -p ~/catkin_ws/src
 cd ~/catkin_ws
 catkin init
-catkin config --extend /vol/nirobots/ros/indigo
+catkin config --extend /vol/famula/nightly/ros/kinetic
 ```
 * Clone the git repository into the src folder
 ```
